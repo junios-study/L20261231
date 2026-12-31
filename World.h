@@ -17,7 +17,20 @@ public:
 
 	std::vector<AActor*>& GetAllActors();
 
+	template<typename T>
+	T* SpawnActor();
+
 protected:
 	std::vector<AActor*> Actors;
 };
+
+template<typename T>
+inline T* UWorld::SpawnActor()
+{
+	T* NewActor = new T();
+
+	Actors.push_back(NewActor);
+
+	return NewActor;
+}
 
