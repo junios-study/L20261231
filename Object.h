@@ -3,8 +3,11 @@
 #include <iostream>
 //is a -> 상속
 //has a -> composite 패턴, property
+//Primitive DataType,
+//int, float, bool, char, double, long ...
 
-class UObject
+//Custom DataType
+class UObject  //실행 할때는 메모리 X, new, 변수 생성, 인스턴스화
 {
 public:
 	UObject() //기본 생성자, Default Constructor
