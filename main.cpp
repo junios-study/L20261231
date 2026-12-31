@@ -1,64 +1,41 @@
+#include "Engine.h"
 #include <iostream>
-#include "Object.h"
+//Container
+#include <array>
+#include <vector> //STL, DataStructure, search, sort(algorithm)
+//Time, Space -> Memory -> Time , Time -> Memory
 
 using namespace std;
 
-//은닉화, 캡슐화, Encapsulation
-//다른 개발자
-class Parent
+//compile시 생성, meta programming, template fuction
+template<typename T>
+void Add(T A, T B)
+{
+	cout << A + B << endl;
+}
+
+//template class
+template<typename T>
+class DataTemplate
 {
 public:
-	//Accessor, 접근자
-	int GetMoney()
-	{
-		return Money;
-	}
-
-	void SetMoney(int NewValue)
-	{
-		if (NewValue < 0)
-		{
-			return;
-		}
-
-		Calculate();
-		Money = NewValue;
-	}
-
-//private, 상속을 해야 의미 생김, 자식 클래스에 접근 가능
-protected: //Property, Member Varaible은 무조건 내부에서 접근하게, 접근자 만들어됨.
-	int Money = 100;
-
-	void Calculate()
-	{
-
-	}
+	T Data;
 };
 
-class Child : public Parent
-{
-public:
-	void Spend()
-	{
-		Money -= 100;
-	}
-};
-//내 작업물에 대한 책임을 다한다.
-//나 말고 다른놈은 다 똘아이, 이버튼 누르지 마시요.
-//캡슐화,
-//			public   protected		private
-//  Any		  O			X				X
-//  Self	  O         O				O
-//  Child     O			O				X
+
 
 int main()
 {
-	//나말고 다 똘아이
-	Child P;
+	Add(1, 2);
+	//Add<int>(1, 2);
+	Add(1.f, 2.1f);
+	Add<double>(1, 2);
+	Add<char>(1, 2);
 
-	P.SetMoney(100);
+	DataTemplate<int> IntData;
+	DataTemplate<float> IntData;
+	DataTemplate<FEngine> IntData;
 
-	cout << P.GetMoney() << endl;
 
 	return 0;
 }
