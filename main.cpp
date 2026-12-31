@@ -3,36 +3,41 @@
 
 using namespace std;
 
-void Test()
+class Parent
 {
-	//UObject != UObject*
-	UObject* P;
+public:
+	Parent()
+	{
+		cout << "Parent 생성자" << endl;
+	}
+	~Parent()
+	{
+		cout << "Parent 소멸자" << endl;
+	}
 
-	//int; != int*;
+	int Data;
+};
 
-}
+class Child : public Parent
+{
+public:
+	Child()
+	{
+		cout << "Child 생성자" << endl;
+	}
+	~Child()
+	{
+		cout << "Child 소멸자" << endl;
+	}
 
+};
 
 
 int main()
 {
-	//auto variable -> 임시 저장, 계산 용도
-	UObject* P;
-
-	std::cout << "시작" << std::endl;
-	{
-	}
-	std::cout << "끝" << std::endl;
-	Test();
-
-	P  = new UObject(); //instance화 한다.
-
-	//UObject* P = new UObject;
-	//
-	////cout << (*P).Data << endl;
-	//cout << P->Data << endl;
-
-	//delete P;
+	Child C;
+	
+	C.Data = 0;
 
 	return 0;
 }
