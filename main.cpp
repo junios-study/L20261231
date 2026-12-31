@@ -6,9 +6,15 @@
 #include <list>
 #include <map>
 #include <unordered_map>
+#include <algorithm>
 
-
+//search, sort
 using namespace std;
+
+bool Compare(int A, int B)
+{
+	return A < B;
+}
 
 int main()
 {
@@ -16,21 +22,37 @@ int main()
 	
 	for (int i = 0; i < IntData.size(); ++i)
 	{
-		IntData[i] = i;
+		IntData[i] = 10 - i;
 	}
 
-	for (int i = 0; i < IntData.size(); ++i)
-	{
-		cout << IntData[i] << endl;
-	}
-	for (auto i = IntData.begin(); i != IntData.end(); ++i)
-	{
-		cout << *i << endl;
-	}
+	//for (int i = 0; i < IntData.size(); ++i)
+	//{
+	//	cout << IntData[i] << endl;
+	//}
+	//for (auto i = IntData.begin(); i != IntData.end(); ++i)
+	//{
+	//	cout << *i << endl;
+	//}
 	for (auto Data : IntData)
 	{
 		cout << Data << endl;
 	}
+
+	sort(IntData.begin(), IntData.end(), Compare);
+	auto FindData = find(IntData.begin(), IntData.end(), 11);
+
+	if (FindData != IntData.end())
+	{
+		cout << *FindData << endl;
+	}
+	else
+	{
+		cout << "Not found" << endl;
+	}
+	//for (auto Data : IntData)
+	//{
+	//	cout << Data << endl;
+	//}
 
 	vector<int> IntVector;
 	for (int i = 0; i < 10; ++i)
@@ -38,37 +60,48 @@ int main()
 		IntVector.push_back(i);
 	}
 
-	for (int i = 0; i < IntVector.size(); ++i)
+	auto FindData2 = find(IntVector.begin(), IntVector.end(), 11);
+
+	if (FindData2 != IntVector.end())
 	{
-		cout << IntVector[i] << endl;
+		cout << *FindData2 << endl;
 	}
-	for (auto i = IntVector.begin(); i != IntVector.end(); ++i)
+	else
 	{
-		cout << *i << endl;
-	}
-	for (auto Data : IntVector)
-	{
-		cout << Data << endl;
+		cout << "Not found" << endl;
 	}
 
-	list<int> IntList;
-	for (int i = 0; i < 10; ++i)
-	{
-		IntList.push_back(i);
-	}
-	for (list<int>::iterator i = IntList.begin(); i != IntList.end(); ++i)
-	{
-		cout << *i << endl;
-	}
-	for (auto i = IntList.begin(); i != IntList.end(); ++i)
-	{
-		cout << *i << endl;
-	}
-	//모든 IntList 찍어줘.
-	for (auto Data : IntList)
-	{
-		cout << Data << endl;
-	}
+	//for (int i = 0; i < IntVector.size(); ++i)
+	//{
+	//	cout << IntVector[i] << endl;
+	//}
+	//for (auto i = IntVector.begin(); i != IntVector.end(); ++i)
+	//{
+	//	cout << *i << endl;
+	//}
+	//for (auto Data : IntVector)
+	//{
+	//	cout << Data << endl;
+	//}
+
+	//list<int> IntList;
+	//for (int i = 0; i < 10; ++i)
+	//{
+	//	IntList.push_back(i);
+	//}
+	//for (list<int>::iterator i = IntList.begin(); i != IntList.end(); ++i)
+	//{
+	//	cout << *i << endl;
+	//}
+	//for (auto i = IntList.begin(); i != IntList.end(); ++i)
+	//{
+	//	cout << *i << endl;
+	//}
+	////모든 IntList 찍어줘.
+	//for (auto Data : IntList)
+	//{
+	//	cout << Data << endl;
+	//}
 
 	map<string, string> IntMap;
 
@@ -77,39 +110,45 @@ int main()
 	IntMap["GoodBye"] = "잘가";
 	IntMap["Aello"] = "요오";
 
-	for (auto i = IntMap.begin(); i != IntMap.end(); ++i)
+	if (IntMap.find("o") == IntMap.end())
 	{
-		cout << i->first << " : ";
-		cout << i->second << endl;
+		cout << "Not Found" << endl;
 	}
+	
 
-	for (auto Data : IntMap)
-	{
-		cout << Data.first << " : ";
-		cout << Data.second << endl;
-	}
-	//cout << IntMap["Hello"] << endl;
-	//cout << IntMap["Jello"] << endl;
-	//cout << IntMap["GoodBye"] << endl;
+	//for (auto i = IntMap.begin(); i != IntMap.end(); ++i)
+	//{
+	//	cout << i->first << " : ";
+	//	cout << i->second << endl;
+	//}
 
-	unordered_map<string, string> IntUnMap;
+	//for (auto Data : IntMap)
+	//{
+	//	cout << Data.first << " : ";
+	//	cout << Data.second << endl;
+	//}
+	////cout << IntMap["Hello"] << endl;
+	////cout << IntMap["Jello"] << endl;
+	////cout << IntMap["GoodBye"] << endl;
 
-	IntUnMap["Hello"] = "안녕하세요";
-	IntUnMap["Jello"] = "집에가자";
-	IntUnMap["GoodBye"] = "잘가";
-	IntUnMap["Aello"] = "요오";
+	//unordered_map<string, string> IntUnMap;
 
-	for (auto i = IntUnMap.begin(); i != IntUnMap.end(); ++i)
-	{
-		cout << i->first << " : ";
-		cout << i->second << endl;
-	}
+	//IntUnMap["Hello"] = "안녕하세요";
+	//IntUnMap["Jello"] = "집에가자";
+	//IntUnMap["GoodBye"] = "잘가";
+	//IntUnMap["Aello"] = "요오";
 
-	for (auto Data : IntUnMap)
-	{
-		cout << Data.first << " : ";
-		cout << Data.second << endl;
-	}
+	//for (auto i = IntUnMap.begin(); i != IntUnMap.end(); ++i)
+	//{
+	//	cout << i->first << " : ";
+	//	cout << i->second << endl;
+	//}
+
+	//for (auto Data : IntUnMap)
+	//{
+	//	cout << Data.first << " : ";
+	//	cout << Data.second << endl;
+	//}
 
 
 
