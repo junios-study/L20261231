@@ -2,5 +2,8 @@
 #include "Actor.h"
 class AWall : public AActor
 {
+public:
+	AWall();
+	~AWall();
 };
 

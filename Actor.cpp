@@ -1,3 +1,6 @@
+#include <iostream>
+#include <windows.h>
+
 #include "Actor.h"
 #include "World.h"
 
@@ -15,6 +18,11 @@ void AActor::Tick()
 
 void AActor::Render()
 {
+	//내위치로 커서이동
+	COORD pos = { static_cast<SHORT>(Location.X), static_cast<SHORT>(Location.Y) };
+	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+
+	std::cout << Shape;
 }
 
 std::vector<AActor*>& UWorld::GetAllActors()

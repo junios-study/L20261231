@@ -2,6 +2,7 @@
 
 AWall::AWall()
 {
+	Shape = '#';
 }
 
 AWall::~AWall()

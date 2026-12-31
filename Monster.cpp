@@ -2,6 +2,7 @@
 
 AMonster::AMonster()
 {
+	Shape = 'M';
 }
 
 AMonster::~AMonster()
